@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega-Fest Command Center</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin: 0; 
+            padding: 0; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+        }
+        .hero { 
+            text-align: center; 
+            background: white; 
+            padding: 50px; 
+            border-radius: 12px; 
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.3); 
+            max-width: 600px; 
+        }
+        h1 { color: #2c3e50; font-size: 2.5em; margin-bottom: 10px; }
+        p { color: #7f8c8d; font-size: 1.2em; line-height: 1.6; }
+        .highlight { color: #e74c3c; font-weight: bold; }
+        .instruction {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fdf2e9;
+            border-left: 5px solid #e67e22;
+            color: #d35400;
+            font-size: 0.95em;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🎪 Mega-Fest Command Center</h1>
+        <p>Welcome to the official portal for the Campus Mega-Fest.</p>
+        <p>Need help with <span class="highlight">Hackathon Rules</span>, <span class="highlight">Concert Passes</span>, or the <span class="highlight">Master Schedule</span>?</p>
+        
+        <div class="instruction">
+            <strong>Interactive Voice Assistant Online</strong><br>
+            Click the chat bubble in the bottom right corner, hit the microphone, and talk to our multi-agent Operations Team!
+        </div>
+    </div>
+
+    <!-- VOICEFLOW WIDGET SCRIPT -->
+    <script type="text/javascript">
+      (function(d, t) {
+          var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+          v.onload = function() {
+            window.voiceflow.chat.load({
+              verify: { projectID: '6a84998854212b36af3a7ee2' },
+              url: 'https://general-runtime.voiceflow.com',
+              versionID: 'production',
+              voice: { 
+                url: "https://runtime-api.voiceflow.com" 
+              }
+            });
+          }
+          v.src = "https://cdn.voiceflow.com/widget/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
+      })(document, 'script');
+    </script>
+</body>
+</html>
