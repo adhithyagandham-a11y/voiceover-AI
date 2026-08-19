@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mega-Fest Command Center</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .hero {
+      text-align: center;
+      background: white;
+      padding: 50px;
+      border-radius: 12px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+      max-width: 600px;
+    }
+    h1 { color: #2c3e50; font-size: 2.5em; margin-bottom: 10px; }
+    p  { color: #7f8c8d; font-size: 1.2em; line-height: 1.6; }
+    .highlight { color: #e74c3c; font-weight: bold; }
+    .instruction {
+      margin-top: 30px;
+      padding: 15px;
+      background: #fdf2e9;
+      border-left: 5px solid #e67e22;
+      color: #d35400;
+      font-size: 0.95em;
+      text-align: left;
+    }
+    /* Focus styles for accessibility */
+    [tabindex]:focus {
+      outline: 3px solid #ffd27f;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" role="main" aria-labelledby="pageTitle">
+    <h1 id="pageTitle">🎪 Mega-Fest Command Center</h1>
+    <p>Welcome to the official portal for the Campus Mega-Fest.</p>
+    <p>Need help with <span class="highlight">Hackathon Rules</span>, <span class="highlight">Concert Passes</span>, or the <span class="highlight">Master Schedule</span>?</p>
+
+    <div class="instruction" role="region" aria-labelledby="assistantLabel">
+      <strong id="assistantLabel">Interactive Voice Assistant Online</strong><br>
+      Click the chat bubble in the bottom right corner, hit the microphone, and talk to our multi-agent Operations Team!
+    </div>
+  </main>
+
+  <noscript>
+    <div role="alert" style="background:#fff3cd;padding:12px;border-radius:6px;margin:16px auto;max-width:600px;color:#856404;">
+      This site requires JavaScript to use the Interactive Voice Assistant. Please enable JavaScript to continue.
+    </div>
+  </noscript>
+
+  <!-- VOICEFLOW WIDGET SCRIPT -->
+  <script type="module">
+    (function (d, tag) {
+      var v = d.createElement(tag), s = d.getElementsByTagName(tag)[0];
+
+      v.onload = function () {
+        try {
+          // Initialize the Voiceflow chat (projectID is public identifier)
+          if (window.voiceflow && window.voiceflow.chat && typeof window.voiceflow.chat.load === 'function') {
+            window.voiceflow.chat.load({
+              verify: { projectID: '6a84998854212b36af3a7ee2' },
+              url: 'https://general-runtime.voiceflow.com',
+              versionID: 'production',
+              voice: {
+                url: 'https://runtime-api.voiceflow.com'
+              }
+            });
+          }
+
+          // Accessibility: attempt to make the injected chat control keyboard & screen-reader friendly.
+          // The widget injects elements dynamically; use a MutationObserver to watch for them.
+          function enhanceInjectedControl(node) {
+            try {
+              // Heuristics: look for buttons/links that look like a chat toggle
+              var candidates = (node || document).querySelectorAll
+                ? (node || document).querySelectorAll('button, [role="button"], a')
+                : [];
+
+              for (var i = candidates.length - 1; i >= 0; i--) {
+                var el = candidates[i];
+                var text = (el.getAttribute('aria-label') || el.title || el.innerText || '').toLowerCase();
+                var cls = (el.className || '').toLowerCase();
+
+                if (text.includes('chat') || text.includes('voice') || text.includes('voiceflow') ||
+                    cls.includes('voiceflow') || cls.includes('vf') || cls.includes('chat')) {
+                  if (!el.getAttribute('aria-label')) {
+                    el.setAttribute('aria-label', 'Open Interactive Voice Assistant');
+                  }
+                  if (!el.hasAttribute('tabindex')) {
+                    el.setAttribute('tabindex', '0');
+                  }
+                  // stop after first match
+                  return true;
+                }
+              }
+            } catch (err) {
+              // non-fatal; leave as-is
+              console.warn('enhanceInjectedControl error', err);
+            }
+            return false;
+          }
+
+          // Try a one-off enhancement after a short delay
+          setTimeout(function () {
+            enhanceInjectedControl(document);
+          }, 1000);
+
+          // Observe for further injected nodes for up to ~15s
+          var obs = new MutationObserver(function (mutations, observer) {
+            for (var m = 0; m < mutations.length; m++) {
+              var added = mutations[m].addedNodes;
+              for (var n = 0; n < added.length; n++) {
+                if (enhanceInjectedControl(added[n])) {
+                  // if we found and enhanced the control we can disconnect the observer
+                  try { observer.disconnect(); } catch (e) {}
+                  return;
+                }
+              }
+            }
+          });
+
+          obs.observe(document.body, { childList: true, subtree: true });
+
+          // Tear down observer after 15s to avoid long-running observers
+          setTimeout(function () {
+            try { obs.disconnect(); } catch (e) {}
+          }, 15000);
+
+        } catch (e) {
+          // non-fatal; widget may not be present or API changed
+          console.warn('Voiceflow load/augmentation failed', e);
+        }
+      };
+
+      // Use the .mjs bundle (ES module). If the CDN changes to a non-module build, adjust accordingly.
+      v.src = 'https://cdn.voiceflow.com/widget/bundle.mjs';
+      v.type = 'module';
+      s.parentNode.insertBefore(v, s);
+    })(document, 'script');
+  </script>
+</body>
+</html>
